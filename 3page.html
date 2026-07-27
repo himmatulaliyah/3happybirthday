@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday</title>
+
+  <!-- Font & Styles -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style/page.css" />
+</head>
+
+<body>
+  <div class="wrapper">
+    <div class="content">
+      <img src="assets/6.gif" alt="Cute Bunny" class="gif" />
+
+      <h1>
+        jadi kamu.. beneran ga mau? 
+      </h1>
+
+      <div class="button-group">
+      <button class="btn" id="nextBtn1">mau, maaf ya</button>
+      <button class="btn" id="nextBtn2">iya, ga mau</button>
+      </div>
+    </div>
+  </div>
+
+    <!-- Footer -->
+  <footer class="copyright">
+    Copyright © 2026 - Powered by Neologic Studio
+  </footer>
+
+  <!-- Script -->
+<script>
+const yesBtn = document.getElementById("nextBtn1");
+const noBtn = document.getElementById("nextBtn2");
+const content = document.querySelector(".content");
+
+yesBtn.addEventListener("click", () => {
+  window.location.href = "1page.html";
+});
+
+let firstMove = false;
+
+noBtn.addEventListener("click", (e) => {
+  e.preventDefault();
+
+  if (!firstMove) {
+    noBtn.style.position = "absolute";
+    firstMove = true;
+  }
+
+  const maxX = content.clientWidth - noBtn.offsetWidth;
+  const maxY = content.clientHeight - noBtn.offsetHeight;
+
+  const randomX = Math.random() * maxX;
+  const randomY = Math.random() * maxY;
+
+  noBtn.style.left = `${randomX}px`;
+  noBtn.style.top = `${randomY}px`;
+});
+</script>
+</body>
+</html>
