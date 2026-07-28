@@ -1,4 +1,4 @@
-const password = "280726";
+const password = "280708";
 const dots = document.getElementById("dots");
 const display = document.getElementById("display");
 const keys = document.querySelectorAll(".key");
@@ -56,7 +56,7 @@ keys.forEach(key => {
         wrongCount++;
 
         if (wrongCount >= 3) {
-          updateDisplay("2 _ _ _ _ 6");
+          updateDisplay("2 _ _ _ _ 8");
         } else {
           updateDisplay("Wrong Password");
         }
